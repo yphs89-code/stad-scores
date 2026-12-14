@@ -531,15 +531,234 @@
     function renderStudentDashboard(stu) {
       document.getElementById('stu-avatar-name').innerText = stu.name.slice(-2);
       document.getElementById('stu-display-name').innerText = stu.name;
-      document.getElementById('stu-display-seat').innerText = `座號 ${stu.seat} 號`; document.getElementById('stu-display-id').innerText = stu.id;  // Second Exam Subject Scores & New Base Scores document.getElementById('stu-math2').innerText = stu.math2; document.getElementById('stu-bio2').innerText = stu.bio2; document.getElementById('stu-math-base2').innerText = stu.mathBase2; document.getElementById('stu-group2-math').innerText = `第 ${stu.mathGroup2} 組`;
+      document.getElementById('stu-display-seat').innerText = `座號 ${stu.seat} 號`;
+      document.getElementById('stu-display-id').innerText = stu.id;
+
+      // Second Exam Subject Scores & New Base Scores
+      document.getElementById('stu-math2').innerText = stu.math2;
+      document.getElementById('stu-bio2').innerText = stu.bio2;
+      document.getElementById('stu-math-base2').innerText = stu.mathBase2;
+      document.getElementById('stu-group2-math').innerText = `第 ${stu.mathGroup2} 組`;
 
       document.getElementById('stu-chi2').innerText = stu.chi2;
       document.getElementById('stu-eng2').innerText = stu.eng2;
       document.getElementById('stu-lang-base2').innerText = stu.langBase2;
-      document.getElementById('stu-group2-lang').innerText = `第 ${stu.langGroup2} 組`;  // First Exam Scores & Standard Scores document.getElementById('stu-score-math1').innerText = stu.math1.toFixed(2); document.getElementById('stu-z-math1').innerText = (stu.zMath1 > 0 ? "+" : "") + stu.zMath1; document.getElementById('stu-t-math1').innerText = stu.tMath1;  document.getElementById('stu-score-lang1').innerText = stu.lang1.toFixed(2); document.getElementById('stu-z-lang1').innerText = (stu.zLang1 > 0 ? "+" : "") + stu.zLang1; document.getElementById('stu-t-lang1').innerText = stu.tLang1;  document.getElementById('stu-score-avg1').innerText = stu.avg1.toFixed(2); document.getElementById('stu-z-avg1').innerText = (stu.zAvg1 > 0 ? "+" : "") + stu.zAvg1; document.getElementById('stu-t-avg1').innerText = stu.tAvg1;  // Render Latest Math Team Members (Strictly hiding teammates' scores) document.getElementById('stu-math-group-title').innerText = `第 ${stu.mathGroup2} 組`;
+      document.getElementById('stu-group2-lang').innerText = `第 ${stu.langGroup2} 組`;
+
+      // First Exam Scores & Standard Scores
+      document.getElementById('stu-score-math1').innerText = stu.math1.toFixed(2);
+      document.getElementById('stu-z-math1').innerText = (stu.zMath1 > 0 ? "+" : "") + stu.zMath1;
+      document.getElementById('stu-t-math1').innerText = stu.tMath1;
+
+      document.getElementById('stu-score-lang1').innerText = stu.lang1.toFixed(2);
+      document.getElementById('stu-z-lang1').innerText = (stu.zLang1 > 0 ? "+" : "") + stu.zLang1;
+      document.getElementById('stu-t-lang1').innerText = stu.tLang1;
+
+      document.getElementById('stu-score-avg1').innerText = stu.avg1.toFixed(2);
+      document.getElementById('stu-z-avg1').innerText = (stu.zAvg1 > 0 ? "+" : "") + stu.zAvg1;
+      document.getElementById('stu-t-avg1').innerText = stu.tAvg1;
+
+      // Render Latest Math Team Members (Strictly hiding teammates' scores)
+      document.getElementById('stu-math-group-title').innerText = `第 ${stu.mathGroup2} 組`;
       const mathTeammates = processedStudents.filter(s => s.mathGroup2 === stu.mathGroup2);
       document.getElementById('stu-math-team-list').innerHTML = mathTeammates.map(m => `
         <div class="p-2.5 rounded-lg border ${m.id === stu.id ? 'bg-blue-50 border-blue-200 font-bold' : 'bg-gray-50 border-gray-100'} flex justify-between items-center">
           <div>
             <span class="text-xs bg-gray-200 text-gray-700 px-1.5 py-0.5 rounded mr-1.5">${m.seat}號</span>
-            <span class="text-gray-800">${m.name
+            <span class="text-gray-800">${m.name}</span>
+            ${m.id === stu.id ? '<span class="text-xs text-blue-600 font-normal ml-1">(您自己)</span>' : ''}
+          </div>
+          <div class="text-xs text-blue-700 font-mono font-medium">
+            ${m.id === stu.id ? `新基準: ${m.mathBase2}` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      // Render Latest Language Team Members (Strictly hiding teammates' scores)
+      document.getElementById('stu-lang-group-title').innerText = `第 ${stu.langGroup2} 組`;
+      const langTeammates = processedStudents.filter(s => s.langGroup2 === stu.langGroup2);
+      document.getElementById('stu-lang-team-list').innerHTML = langTeammates.map(m => `
+        <div class="p-2.5 rounded-lg border ${m.id === stu.id ? 'bg-emerald-50 border-emerald-200 font-bold' : 'bg-gray-50 border-gray-100'} flex justify-between items-center">
+          <div>
+            <span class="text-xs bg-gray-200 text-gray-700 px-1.5 py-0.5 rounded mr-1.5">${m.seat}號</span>
+            <span class="text-gray-800">${m.name}</span>
+            ${m.id === stu.id ? '<span class="text-xs text-emerald-600 font-normal ml-1">(您自己)</span>' : ''}
+          </div>
+          <div class="text-xs text-emerald-700 font-mono font-medium">
+            ${m.id === stu.id ? `新基準: ${m.langBase2}` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function logoutStudent() {
+      currentStudent = null;
+      document.getElementById('login-id').value = '';
+      document.getElementById('login-pass').value = '';
+      document.getElementById('nav-student-btn').classList.add('hidden');
+      switchTab('student-login');
+    }
+
+    // Admin Auth
+    function openAdminAuth() {
+      document.getElementById('modal-admin-auth').classList.remove('hidden');
+      document.getElementById('admin-pass-input').focus();
+    }
+
+    function closeAdminAuth() {
+      document.getElementById('modal-admin-auth').classList.add('hidden');
+      document.getElementById('admin-pass-error').classList.add('hidden');
+      document.getElementById('admin-pass-input').value = '';
+    }
+
+    function verifyAdminPass() {
+      const pass = document.getElementById('admin-pass-input').value;
+      // 可以在此修改管理員密碼，例如將 'admin123' 改為您的新密碼
+      if (pass === 'admin123') {
+        closeAdminAuth();
+        switchTab('admin');
+      } else {
+        document.getElementById('admin-pass-error').classList.remove('hidden');
+      }
+    }
+
+    function logoutAdmin() {
+      switchTab('student-login');
+    }
+
+    function switchAdminTab(tabName) {
+      document.getElementById('admin-tab-table').classList.add('hidden');
+      document.getElementById('admin-tab-groups').classList.add('hidden');
+
+      document.getElementById('admin-tab-btn-table').className = "pb-3 border-b-2 border-transparent font-bold text-gray-500 hover:text-indigo-600 text-sm flex items-center gap-2";
+      document.getElementById('admin-tab-btn-groups').className = "pb-3 border-b-2 border-transparent font-bold text-gray-500 hover:text-indigo-600 text-sm flex items-center gap-2";
+
+      if (tabName === 'table') {
+        document.getElementById('admin-tab-table').classList.remove('hidden');
+        document.getElementById('admin-tab-btn-table').className = "pb-3 border-b-2 border-indigo-600 font-bold text-indigo-600 text-sm flex items-center gap-2";
+      } else if (tabName === 'groups') {
+        document.getElementById('admin-tab-groups').classList.remove('hidden');
+        document.getElementById('admin-tab-btn-groups').className = "pb-3 border-b-2 border-indigo-600 font-bold text-indigo-600 text-sm flex items-center gap-2";
+        renderAdminGroups();
+      }
+    }
+
+    // Render Admin Table
+    function renderAdminTable() {
+      const search = document.getElementById('admin-search-input').value.toLowerCase();
+      const tbody = document.getElementById('admin-table-body');
+      tbody.innerHTML = '';
+
+      const filtered = processedStudents.filter(s => 
+        s.name.includes(search) || s.id.includes(search) || String(s.seat).includes(search)
+      );
+
+      filtered.forEach(s => {
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-indigo-50/30 transition";
+
+        tr.innerHTML = `
+          <td class="p-3 font-mono font-bold text-indigo-900">${s.seat}</td>
+          <td class="p-3 font-mono text-gray-600">${s.id}</td>
+          <td class="p-3 font-medium text-gray-900">${s.name}</td>
+          <td class="p-3 font-mono">${s.math2} / ${s.bio2}</td>
+          <td class="p-3"><span class="font-bold text-blue-700 font-mono mr-1">${s.mathBase2}</span> <span class="px-2 py-0.5 rounded text-xs font-semibold bg-blue-100 text-blue-800">第 ${s.mathGroup2} 組</span></td>
+          <td class="p-3 font-mono">${s.chi2} / ${s.eng2}</td>
+          <td class="p-3"><span class="font-bold text-emerald-700 font-mono mr-1">${s.langBase2}</span> <span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-100 text-emerald-800">第 ${s.langGroup2} 組</span></td>
+          <td class="p-3 font-mono text-xs text-purple-700">T:${s.tMath1} / T:${s.tLang1}</td>
+          <td class="p-3 text-center">
+            <button onclick="previewStudent('${s.id}')" class="text-indigo-600 hover:text-indigo-900 text-xs font-medium bg-indigo-50 px-2.5 py-1 rounded">
+              <i class="fa-solid fa-eye mr-1"></i>預覽學生頁
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Render Admin Grouping Views
+    function renderAdminGroups() {
+      const mathGrid = document.getElementById('admin-math-groups-grid');
+      const langGrid = document.getElementById('admin-lang-groups-grid');
+      mathGrid.innerHTML = '';
+      langGrid.innerHTML = '';
+
+      // Math 9 Groups
+      for (let g = 1; g <= 9; g++) {
+        const members = processedStudents.filter(s => s.mathGroup2 === g);
+        const card = document.createElement('div');
+        card.className = "bg-white p-4 rounded-xl border border-blue-100 shadow-sm";
+        card.innerHTML = `
+          <h4 class="font-bold text-blue-900 mb-2 border-b pb-1 border-blue-100 flex justify-between">
+            <span>第 ${g} 組</span>
+            <span class="text-xs font-normal text-blue-600">${members.length} 人</span>
+          </h4>
+          <div class="space-y-1.5 text-xs">
+            ${members.map(m => `
+              <div class="flex justify-between items-center bg-blue-50/50 p-1.5 rounded">
+                <span><strong>${m.seat}號</strong> ${m.name}</span>
+                <span class="font-mono text-blue-800 font-semibold">新基準:${m.mathBase2} <span class="text-gray-400 font-normal">(${m.math2}/${m.bio2})</span></span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        mathGrid.appendChild(card);
+      }
+
+      // Language 9 Groups
+      for (let g = 1; g <= 9; g++) {
+        const members = processedStudents.filter(s => s.langGroup2 === g);
+        const card = document.createElement('div');
+        card.className = "bg-white p-4 rounded-xl border border-emerald-100 shadow-sm";
+        card.innerHTML = `
+          <h4 class="font-bold text-emerald-900 mb-2 border-b pb-1 border-emerald-100 flex justify-between">
+            <span>第 ${g} 組</span>
+            <span class="text-xs font-normal text-emerald-600">${members.length} 人</span>
+          </h4>
+          <div class="space-y-1.5 text-xs">
+            ${members.map(m => `
+              <div class="flex justify-between items-center bg-emerald-50/50 p-1.5 rounded">
+                <span><strong>${m.seat}號</strong> ${m.name}</span>
+                <span class="font-mono text-emerald-800 font-semibold">新基準:${m.langBase2} <span class="text-gray-400 font-normal">(${m.chi2}/${m.eng2})</span></span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        langGrid.appendChild(card);
+      }
+    }
+
+    function previewStudent(stuId) {
+      const stu = processedStudents.find(s => s.id === stuId);
+      if (stu) {
+        currentStudent = stu;
+        renderStudentDashboard(stu);
+        switchTab('student-dashboard');
+        document.getElementById('nav-student-btn').classList.remove('hidden');
+      }
+    }
+
+    // Export CSV
+    function exportCSV() {
+      let csv = "\uFEFF座號,學號,姓名,段2數學,段2生物,數理新基準,最新數理組別,段2國文,段2英文,語文新基準,最新語文組別,第一次數理原始分,第一次數理T分,第一次語文原始分,第一次語文T分\n";
+      processedStudents.forEach(s => {
+        csv += `${s.seat},${s.id},${s.name},${s.math2},${s.bio2},${s.mathBase2},第${s.mathGroup2}組,${s.chi2},${s.eng2},${s.langBase2},第${s.langGroup2}組,${s.math1},${s.tMath1},${s.lang1},${s.tLang1}\n`;
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement("a");
+      const url = URL.createObjectURL(blob);
+      link.setAttribute("href", url);
+      link.setAttribute("download", `STAD_第二次段考與最新基準分名冊.csv`);
+      link.style.visibility = 'hidden';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    window.onload = function() {
+      initDataProcessing();
+    };
+  </script>
+</body>
+</html>
