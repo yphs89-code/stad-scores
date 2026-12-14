@@ -3,13 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>STAD 合作學習與標準分線上查詢系統</title>
+  <title>STAD 合作學習與段考成績線上查詢系統</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- Chart.js -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
     body {
@@ -18,7 +16,6 @@
     }
     @media print {
       .no-print { display: none !important; }
-      .print-only { display: block !important; }
       body { background-color: white; }
     }
   </style>
@@ -58,14 +55,14 @@
           <label class="block text-sm font-medium text-gray-700 mb-1">學生學號</label>
           <div class="relative">
             <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400"><i class="fa-solid fa-id-card"></i></span>
-            <input type="text" id="login-id" placeholder="例如：11550000" required class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <input type="text" id="login-id" placeholder="例如：11550385" required class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none">
           </div>
         </div>
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-1">查詢密碼</label>
           <div class="relative">
             <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400"><i class="fa-solid fa-lock"></i></span>
-            <input type="password" id="login-pass" placeholder="預設學號後4碼 (如: 0000)" required class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <input type="password" id="login-pass" placeholder="預設學號後4碼 (如: 0385)" required class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none">
           </div>
         </div>
         <div id="login-error" class="text-red-500 text-sm hidden flex items-center gap-1">
@@ -103,92 +100,70 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Score Card 1: Math Science -->
-        <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-blue-500 flex flex-col justify-between">
-          <div>
-            <div class="flex justify-between items-center mb-2">
-              <span class="text-gray-500 font-medium text-sm">數理組 (數自領域)</span>
-              <span class="p-2 bg-blue-50 text-blue-600 rounded-lg"><i class="fa-solid fa-calculator"></i></span>
-            </div>
-            <div class="text-3xl font-bold text-gray-800" id="stu-score-math">--</div>
-            <p class="text-xs text-gray-400 mt-1">原始百分制分數</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-gray-100 space-y-2">
-            <div class="grid grid-cols-2 gap-2 text-center">
-              <div class="bg-gray-50 p-2 rounded-lg">
-                <span class="text-xs text-gray-400 block">Z 分數</span>
-                <span class="font-bold text-indigo-600 text-sm" id="stu-z-math">--</span>
+      <!-- Section A: Second Exam Subject Scores & New Base Scores -->
+      <div>
+        <h2 class="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-file-signature text-indigo-600"></i> 第二次段考各科成績與最新基準分
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Math & Biology Card -->
+          <div class="bg-white rounded-2xl shadow-md p-6 border-t-4 border-blue-500 flex flex-col justify-between space-y-4">
+            <div class="flex justify-between items-center">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">數理領域</span>
+                <h3 class="text-lg font-bold text-gray-900">第二次段考數理成績</h3>
               </div>
-              <div class="bg-gray-50 p-2 rounded-lg">
-                <span class="text-xs text-gray-400 block">T 分數 (基準分)</span>
-                <span class="font-bold text-purple-600 text-sm" id="stu-t-math">--</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800" id="stu-group2-math">第 -- 組</span>
+            </div>
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="bg-gray-50 p-3 rounded-xl border border-gray-100">
+                <span class="text-xs text-gray-500 block mb-1">段2 數學</span>
+                <span class="text-2xl font-bold text-gray-800 font-mono" id="stu-math2">--</span>
+              </div>
+              <div class="bg-gray-50 p-3 rounded-xl border border-gray-100">
+                <span class="text-xs text-gray-500 block mb-1">段2 生物</span>
+                <span class="text-2xl font-bold text-gray-800 font-mono" id="stu-bio2">--</span>
+              </div>
+              <div class="bg-blue-50 p-3 rounded-xl border border-blue-200">
+                <span class="text-xs text-blue-700 font-semibold block mb-1">數理新基準</span>
+                <span class="text-2xl font-bold text-blue-800 font-mono" id="stu-math-base2">--</span>
               </div>
             </div>
-            <div class="bg-blue-50/70 p-2 rounded-lg text-center">
-              <span class="text-xs text-blue-700 block font-medium">STAD 所屬組別</span>
-              <span class="font-bold text-blue-900 text-sm" id="stu-group-math">第 -- 組</span>
-            </div>
           </div>
-        </div>
 
-        <!-- Score Card 2: Language Arts -->
-        <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-emerald-500 flex flex-col justify-between">
-          <div>
-            <div class="flex justify-between items-center mb-2">
-              <span class="text-gray-500 font-medium text-sm">語文組 (國英社領域)</span>
-              <span class="p-2 bg-emerald-50 text-emerald-600 rounded-lg"><i class="fa-solid fa-book-open"></i></span>
-            </div>
-            <div class="text-3xl font-bold text-gray-800" id="stu-score-lang">--</div>
-            <p class="text-xs text-gray-400 mt-1">原始百分制分數</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-gray-100 space-y-2">
-            <div class="grid grid-cols-2 gap-2 text-center">
-              <div class="bg-gray-50 p-2 rounded-lg">
-                <span class="text-xs text-gray-400 block">Z 分數</span>
-                <span class="font-bold text-indigo-600 text-sm" id="stu-z-lang">--</span>
+          <!-- Chinese & English Card -->
+          <div class="bg-white rounded-2xl shadow-md p-6 border-t-4 border-emerald-500 flex flex-col justify-between space-y-4">
+            <div class="flex justify-between items-center">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600">語文領域</span>
+                <h3 class="text-lg font-bold text-gray-900">第二次段考語文成績</h3>
               </div>
-              <div class="bg-gray-50 p-2 rounded-lg">
-                <span class="text-xs text-gray-400 block">T 分數 (基準分)</span>
-                <span class="font-bold text-purple-600 text-sm" id="stu-t-lang">--</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800" id="stu-group2-lang">第 -- 組</span>
+            </div>
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="bg-gray-50 p-3 rounded-xl border border-gray-100">
+                <span class="text-xs text-gray-500 block mb-1">段2 國文</span>
+                <span class="text-2xl font-bold text-gray-800 font-mono" id="stu-chi2">--</span>
               </div>
-            </div>
-            <div class="bg-emerald-50/70 p-2 rounded-lg text-center">
-              <span class="text-xs text-emerald-700 block font-medium">STAD 所屬組別</span>
-              <span class="font-bold text-emerald-900 text-sm" id="stu-group-lang">第 -- 組</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Score Card 3: Composite Score -->
-        <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-purple-500 flex flex-col justify-between">
-          <div>
-            <div class="flex justify-between items-center mb-2">
-              <span class="text-gray-500 font-medium text-sm">綜合表現 (Composite)</span>
-              <span class="p-2 bg-purple-50 text-purple-600 rounded-lg"><i class="fa-solid fa-chart-line"></i></span>
-            </div>
-            <div class="text-3xl font-bold text-gray-800" id="stu-score-avg">--</div>
-            <p class="text-xs text-gray-400 mt-1">兩科平均原始分</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-gray-100 grid grid-cols-2 gap-2 text-center">
-            <div class="bg-gray-50 p-2 rounded-lg">
-              <span class="text-xs text-gray-400 block">綜合 Z 分數</span>
-              <span class="font-bold text-indigo-600 text-sm" id="stu-z-avg">--</span>
-            </div>
-            <div class="bg-gray-50 p-2 rounded-lg">
-              <span class="text-xs text-gray-400 block">綜合 T 分數</span>
-              <span class="font-bold text-purple-600 text-sm" id="stu-t-avg">--</span>
+              <div class="bg-gray-50 p-3 rounded-xl border border-gray-100">
+                <span class="text-xs text-gray-500 block mb-1">段2 英文</span>
+                <span class="text-2xl font-bold text-gray-800 font-mono" id="stu-eng2">--</span>
+              </div>
+              <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200">
+                <span class="text-xs text-emerald-700 font-semibold block mb-1">語文新基準</span>
+                <span class="text-2xl font-bold text-emerald-800 font-mono" id="stu-lang-base2">--</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- STAD Group Details Display -->
+      <!-- Section B: Latest STAD Group Teammates (No other teammates' scores shown) -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <!-- Math Team Members -->
         <div class="bg-white rounded-2xl shadow-md p-6 border border-gray-100">
           <h3 class="font-bold text-indigo-900 text-lg mb-3 flex items-center justify-between">
-            <span><i class="fa-solid fa-calculator text-blue-600 mr-2"></i>數理組同組成員名單</span>
+            <span><i class="fa-solid fa-calculator text-blue-600 mr-2"></i>最新數理組同組成員名單</span>
             <span class="text-xs bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full" id="stu-math-group-title">第 -- 組</span>
           </h3>
           <div id="stu-math-team-list" class="space-y-2 text-sm">
@@ -199,7 +174,7 @@
         <!-- Language Team Members -->
         <div class="bg-white rounded-2xl shadow-md p-6 border border-gray-100">
           <h3 class="font-bold text-emerald-900 text-lg mb-3 flex items-center justify-between">
-            <span><i class="fa-solid fa-book-open text-emerald-600 mr-2"></i>語文組同組成員名單</span>
+            <span><i class="fa-solid fa-book-open text-emerald-600 mr-2"></i>最新語文組同組成員名單</span>
             <span class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full" id="stu-lang-group-title">第 -- 組</span>
           </h3>
           <div id="stu-lang-team-list" class="space-y-2 text-sm">
@@ -208,13 +183,78 @@
         </div>
       </div>
 
-      <!-- STAD Explanation Card with Custom Progression Table -->
+      <!-- Section C: Previous Exam Standard Scores (Z / T Scores) -->
+      <div>
+        <h2 class="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-chart-column text-purple-600"></i> 第一次段考原始分與標準分紀錄 (Z / T 分數)
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Exam 1 Math -->
+          <div class="bg-white rounded-2xl shadow-md p-5 border-l-4 border-blue-400">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-gray-500 font-medium text-sm">數理領域 (第一次)</span>
+              <span class="text-blue-600"><i class="fa-solid fa-square-root-variable"></i></span>
+            </div>
+            <div class="text-2xl font-bold text-gray-800" id="stu-score-math1">--</div>
+            <div class="mt-3 pt-2 border-t border-gray-100 grid grid-cols-2 gap-2 text-center">
+              <div class="bg-gray-50 p-1.5 rounded-lg">
+                <span class="text-xs text-gray-400 block">Z 分數</span>
+                <span class="font-bold text-indigo-600 text-sm" id="stu-z-math1">--</span>
+              </div>
+              <div class="bg-gray-50 p-1.5 rounded-lg">
+                <span class="text-xs text-gray-400 block">T 分數</span>
+                <span class="font-bold text-purple-600 text-sm" id="stu-t-math1">--</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exam 1 Language -->
+          <div class="bg-white rounded-2xl shadow-md p-5 border-l-4 border-emerald-400">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-gray-500 font-medium text-sm">語文領域 (第一次)</span>
+              <span class="text-emerald-600"><i class="fa-solid fa-language"></i></span>
+            </div>
+            <div class="text-2xl font-bold text-gray-800" id="stu-score-lang1">--</div>
+            <div class="mt-3 pt-2 border-t border-gray-100 grid grid-cols-2 gap-2 text-center">
+              <div class="bg-gray-50 p-1.5 rounded-lg">
+                <span class="text-xs text-gray-400 block">Z 分數</span>
+                <span class="font-bold text-indigo-600 text-sm" id="stu-z-lang1">--</span>
+              </div>
+              <div class="bg-gray-50 p-1.5 rounded-lg">
+                <span class="text-xs text-gray-400 block">T 分數</span>
+                <span class="font-bold text-purple-600 text-sm" id="stu-t-lang1">--</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exam 1 Composite -->
+          <div class="bg-white rounded-2xl shadow-md p-5 border-l-4 border-purple-400">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-gray-500 font-medium text-sm">綜合表現 (第一次)</span>
+              <span class="text-purple-600"><i class="fa-solid fa-chart-line"></i></span>
+            </div>
+            <div class="text-2xl font-bold text-gray-800" id="stu-score-avg1">--</div>
+            <div class="mt-3 pt-2 border-t border-gray-100 grid grid-cols-2 gap-2 text-center">
+              <div class="bg-gray-50 p-1.5 rounded-lg">
+                <span class="text-xs text-gray-400 block">綜合 Z 分數</span>
+                <span class="font-bold text-indigo-600 text-sm" id="stu-z-avg1">--</span>
+              </div>
+              <div class="bg-gray-50 p-1.5 rounded-lg">
+                <span class="text-xs text-gray-400 block">綜合 T 分數</span>
+                <span class="font-bold text-purple-600 text-sm" id="stu-t-avg1">--</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAD Progression Table -->
       <div class="bg-white rounded-2xl shadow-md p-6 border border-gray-100">
-        <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+        <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">
           <i class="fa-solid fa-trophy text-amber-500"></i> STAD 個人表現與進步分數對照表
         </h3>
         <p class="text-xs text-gray-600 mb-4 leading-relaxed">
-          STAD 合作學習核心為「與個人過去表現競爭」。下次測驗時，系統將依據您本次測驗的分數作為「個人基準分」，根據您的表現頒發小組貢獻分數：
+          STAD 合作學習核心為「與個人過去表現競爭」。下次測驗時，系統將依據您上方的「最新基準分」，根據您的測驗成績頒發小組貢獻分數：
         </p>
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left border-collapse border border-gray-200">
@@ -259,7 +299,7 @@
             <i class="fa-solid fa-lock"></i>
           </div>
           <h3 class="text-lg font-bold text-gray-900">教師後台驗證</h3>
-          <p class="text-xs text-gray-500">請輸入教師管理密碼 (預設: admin123)</p>
+          <p class="text-xs text-gray-500">請輸入教師管理密碼</p>
         </div>
         <div>
           <input type="password" id="admin-pass-input" placeholder="請輸入管理員密碼" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none">
@@ -278,13 +318,13 @@
       <div class="bg-indigo-900 text-white p-6 rounded-2xl shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 class="text-2xl font-bold flex items-center gap-2">
-            <i class="fa-solid fa-chalkboard-user"></i> STAD 雙分組與成績管理後台
+            <i class="fa-solid fa-chalkboard-user"></i> STAD 雙分組與段考成績管理後台
           </h2>
-          <p class="text-indigo-200 text-sm mt-1">全班共 <span id="admin-total-count">0</span> 位學生，已匯入【數理組】與【語文組】各 9 組名冊</p>
+          <p class="text-indigo-200 text-sm mt-1">全班共 <span id="admin-total-count">0</span> 位學生，已整合第一次標準分與第二次段考各科成績及新基準分</p>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="exportCSV()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-sm font-medium transition flex items-center gap-1.5">
-            <i class="fa-solid fa-file-excel"></i> 匯出完整雙分組與標準分 CSV
+            <i class="fa-solid fa-file-excel"></i> 匯出完整成績與新基準分 CSV
           </button>
           <button onclick="logoutAdmin()" class="px-3.5 py-2 bg-indigo-800 hover:bg-indigo-700 text-indigo-100 rounded-lg text-sm font-medium transition">
             離開後台
@@ -295,10 +335,10 @@
       <!-- Tab Buttons for Admin View -->
       <div class="flex border-b border-gray-200 gap-4">
         <button id="admin-tab-btn-table" onclick="switchAdminTab('table')" class="pb-3 border-b-2 border-indigo-600 font-bold text-indigo-600 text-sm flex items-center gap-2">
-          <i class="fa-solid fa-table-list"></i> 全班名冊與成績總覽
+          <i class="fa-solid fa-table-list"></i> 全班名冊與段考成績總覽
         </button>
         <button id="admin-tab-btn-groups" onclick="switchAdminTab('groups')" class="pb-3 border-b-2 border-transparent font-bold text-gray-500 hover:text-indigo-600 text-sm flex items-center gap-2">
-          <i class="fa-solid fa-people-group"></i> STAD 雙分組名冊視圖
+          <i class="fa-solid fa-people-group"></i> 最新 STAD 雙分組名冊
         </button>
       </div>
 
@@ -317,11 +357,11 @@
                 <th class="p-3">座號</th>
                 <th class="p-3">學號</th>
                 <th class="p-3">姓名</th>
-                <th class="p-3">數理組別</th>
-                <th class="p-3">語文組別</th>
-                <th class="p-3">數理 (原始/T分)</th>
-                <th class="p-3">語文 (原始/T分)</th>
-                <th class="p-3">綜合平均 T 分</th>
+                <th class="p-3">段2 數學 / 生物</th>
+                <th class="p-3">數理新基準 (組別)</th>
+                <th class="p-3">段2 國文 / 英文</th>
+                <th class="p-3">語文新基準 (組別)</th>
+                <th class="p-3">第一次 T 分 (數/語)</th>
                 <th class="p-3 text-center">操作</th>
               </tr>
             </thead>
@@ -336,13 +376,13 @@
       <div id="admin-tab-groups" class="hidden space-y-8">
         <div>
           <h3 class="text-xl font-bold text-blue-900 mb-4 flex items-center gap-2">
-            <i class="fa-solid fa-calculator"></i> 數理組 (數自) - 9 組名冊
+            <i class="fa-solid fa-calculator"></i> 最新數理組 - 9 組名冊與新基準分
           </h3>
           <div id="admin-math-groups-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
         </div>
         <div>
           <h3 class="text-xl font-bold text-emerald-900 mb-4 flex items-center gap-2">
-            <i class="fa-solid fa-book-open"></i> 語文組 (國英社) - 9 組名冊
+            <i class="fa-solid fa-book-open"></i> 最新語文組 - 9 組名冊與新基準分
           </h3>
           <div id="admin-lang-groups-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
         </div>
@@ -355,90 +395,63 @@
   <footer class="bg-gray-800 text-gray-400 py-6 text-center text-xs no-print mt-12">
     <div class="max-w-7xl mx-auto px-4">
       <p class="mb-1">STAD 合作學習 (Student Teams-Achievement Divisions) 線上成績查詢系統</p>
-      <p>本系統符合個人資料隱私規範 | 學生僅能憑個人帳號密碼檢視自己的分數與所屬組別</p>
+      <p>本系統符合個人資料隱私規範 | 學生僅能憑個人帳號密碼檢視自己的分數與同組成員名單</p>
     </div>
   </footer>
 
   <script>
-    // 45 Students Raw Data from Excel (Index + 1 = Seat Number)
+    // Complete 45 Students Data (Exam 1 + Exam 2 + New Base Scores & Groups)
     const rawStudentData = [
-      { id: "11550080", name: "李羿萱", math: 76.85, lang: 82.35 }, // 座號 1
-      { id: "11550129", name: "林雨融", math: 82.75, lang: 76.90 }, // 座號 2
-      { id: "11550491", name: "許書悅", math: 58.20, lang: 71.05 }, // 座號 3
-      { id: "11550136", name: "林禹妡", math: 78.85, lang: 83.30 }, // 座號 4
-      { id: "11550149", name: "林翊庭", math: 67.15, lang: 75.10 }, // 座號 5
-      { id: "11550191", name: "胡愷芯", math: 62.45, lang: 70.60 }, // 座號 6
-      { id: "11550192", name: "謝宇宣", math: 68.40, lang: 70.60 }, // 座號 7
-      { id: "11550223", name: "張藍心", math: 76.25, lang: 88.45 }, // 座號 8
-      { id: "11550252", name: "許瑄芮", math: 70.45, lang: 80.05 }, // 座號 9
-      { id: "11550282", name: "陳玟妤", math: 81.80, lang: 77.25 }, // 座號 10
-      { id: "11550318", name: "陳萱語", math: 92.10, lang: 84.85 }, // 座號 11
-      { id: "11550333", name: "曾靖喬", math: 88.80, lang: 82.90 }, // 座號 12
-      { id: "11550382", name: "楊喬媗", math: 90.70, lang: 82.30 }, // 座號 13
-      { id: "11550385", name: "楊礎嫙", math: 96.10, lang: 93.00 }, // 座號 14
-      { id: "11550451", name: "蕭舒蔓", math: 90.80, lang: 84.85 }, // 座號 15
-      { id: "11550452", name: "賴芊羽", math: 83.40, lang: 84.20 }, // 座號 16
-      { id: "11550455", name: "賴映倫", math: 66.85, lang: 85.20 }, // 座號 17
-      { id: "11550011", name: "王浩彧", math: 85.55, lang: 75.20 }, // 座號 18
-      { id: "11550058", name: "吳郡軒", math: 86.40, lang: 70.60 }, // 座號 19
-      { id: "11550067", name: "李忠諺", math: 76.30, lang: 72.10 }, // 座號 20
-      { id: "11550076", name: "李柏諺", math: 84.70, lang: 80.85 }, // 座號 21
-      { id: "11550083", name: "李韋樂", math: 71.00, lang: 86.50 }, // 座號 22
-      { id: "11550094", name: "沈克樺", math: 90.45, lang: 69.30 }, // 座號 23
-      { id: "11550107", name: "周羿帆", math: 95.05, lang: 90.80 }, // 座號 24
-      { id: "11550142", name: "林家賢", math: 72.50, lang: 79.60 }, // 座號 25
-      { id: "11550144", name: "游善正", math: 57.60, lang: 71.85 }, // 座號 26
-      { id: "11550145", name: "林祐任", math: 81.85, lang: 77.00 }, // 座號 27
-      { id: "11550156", name: "林義翔", math: 69.50, lang: 77.25 }, // 座號 28
-      { id: "11550172", name: "邱瀚麒", math: 67.20, lang: 55.70 }, // 座號 29
-      { id: "11550225", name: "曹康倫", math: 69.05, lang: 72.30 }, // 座號 30
-      { id: "11550230", name: "梅政洋", math: 72.60, lang: 78.20 }, // 座號 31
-      { id: "11550259", name: "郭先宜", math: 78.90, lang: 69.10 }, // 座號 32
-      { id: "11550269", name: "陳克維", math: 59.30, lang: 73.20 }, // 座號 33
-      { id: "11550288", name: "陳宣甫", math: 81.40, lang: 62.55 }, // 座號 34
-      { id: "11550290", name: "陳宥翔", math: 87.35, lang: 81.20 }, // 座號 35
-      { id: "11550302", name: "陳祉全", math: 94.95, lang: 92.95 }, // 座號 36
-      { id: "11550314", name: "陳楷翰", math: 71.20, lang: 59.80 }, // 座號 37
-      { id: "11550319", name: "陳維捷", math: 64.35, lang: 64.35 }, // 座號 38
-      { id: "11550349", name: "黃奕天", math: 83.85, lang: 76.85 }, // 座號 39
-      { id: "11550370", name: "黃睿宇", math: 66.50, lang: 75.50 }, // 座號 40
-      { id: "11550378", name: "楊格翔", math: 87.90, lang: 88.55 }, // 座號 41
-      { id: "11550436", name: "蔡緒安", math: 93.25, lang: 90.95 }, // 座號 42
-      { id: "11550440", name: "鄭立楷", math: 65.20, lang: 76.75 }, // 座號 43
-      { id: "11550459", name: "賴嘉晟", math: 85.30, lang: 81.95 }, // 座號 44
-      { id: "11550485", name: "蘇品竹", math: 64.15, lang: 42.30 }  // 座號 45
+      { seat: 1, id: "11550080", name: "李羿萱", math1: 76.85, lang1: 82.35, math2: 67, bio2: 72, mathBase2: 70, mathGroup2: 7, chi2: 79, eng2: 75, langBase2: 77, langGroup2: 4 },
+      { seat: 2, id: "11550129", name: "林雨融", math1: 82.75, lang1: 76.9, math2: 89, bio2: 82, mathBase2: 86, mathGroup2: 6, chi2: 75, eng2: 82, langBase2: 79, langGroup2: 1 },
+      { seat: 3, id: "11550491", name: "許書悅", math1: 58.2, lang1: 71.05, math2: 50, bio2: 54, mathBase2: 52, mathGroup2: 8, chi2: 59, eng2: 73, langBase2: 66, langGroup2: 1 },
+      { seat: 4, id: "11550136", name: "林禹妡", math1: 78.85, lang1: 83.3, math2: 63, bio2: 94, mathBase2: 79, mathGroup2: 1, chi2: 70, eng2: 81, langBase2: 76, langGroup2: 6 },
+      { seat: 5, id: "11550149", name: "林翊庭", math1: 67.15, lang1: 75.1, math2: 49, bio2: 90, mathBase2: 70, mathGroup2: 8, chi2: 81, eng2: 78, langBase2: 80, langGroup2: 3 },
+      { seat: 6, id: "11550191", name: "胡愷芯", math1: 62.45, lang1: 70.6, math2: 41, bio2: 66, mathBase2: 54, mathGroup2: 6, chi2: 71, eng2: 62, langBase2: 67, langGroup2: 3 },
+      { seat: 7, id: "11550192", name: "謝宇宣", math1: 68.4, lang1: 70.6, math2: 44, bio2: 78, mathBase2: 61, mathGroup2: 3, chi2: 61, eng2: 59, langBase2: 60, langGroup2: 7 },
+      { seat: 8, id: "11550223", name: "張藍心", math1: 76.25, lang1: 88.45, math2: 75, bio2: 82, mathBase2: 79, mathGroup2: 1, chi2: 76, eng2: 92, langBase2: 84, langGroup2: 5 },
+      { seat: 9, id: "11550252", name: "許瑄芮", math1: 70.45, lang1: 80.05, math2: 50, bio2: 88, mathBase2: 69, mathGroup2: 6, chi2: 83, eng2: 76, langBase2: 80, langGroup2: 4 },
+      { seat: 10, id: "11550282", name: "陳玟妤", math1: 81.8, lang1: 77.25, math2: 66, bio2: 86, mathBase2: 76, mathGroup2: 5, chi2: 75, eng2: 64, langBase2: 70, langGroup2: 7 },
+      { seat: 11, id: "11550318", name: "陳萱語", math1: 92.1, lang1: 84.85, math2: 77, bio2: 98, mathBase2: 88, mathGroup2: 7, chi2: 72, eng2: 90, langBase2: 81, langGroup2: 9 },
+      { seat: 12, id: "11550333", name: "曾靖喬", math1: 88.8, lang1: 82.9, math2: 78, bio2: 84, mathBase2: 81, mathGroup2: 3, chi2: 74, eng2: 82, langBase2: 78, langGroup2: 3 },
+      { seat: 13, id: "11550382", name: "楊喬媗", math1: 90.7, lang1: 82.3, math2: 91, bio2: 92, mathBase2: 92, mathGroup2: 7, chi2: 86, eng2: 79, langBase2: 83, langGroup2: 7 },
+      { seat: 14, id: "11550385", name: "楊礎嫙", math1: 96.1, lang1: 93.0, math2: 85, bio2: 98, mathBase2: 92, mathGroup2: 6, chi2: 93, eng2: 96, langBase2: 95, langGroup2: 1 },
+      { seat: 15, id: "11550451", name: "蕭舒蔓", math1: 90.8, lang1: 84.85, math2: 80, bio2: 96, mathBase2: 88, mathGroup2: 8, chi2: 70, eng2: 90, langBase2: 80, langGroup2: 7 },
+      { seat: 16, id: "11550452", name: "賴芊羽", math1: 83.4, lang1: 84.2, math2: 61, bio2: 94, mathBase2: 78, mathGroup2: 4, chi2: 83, eng2: 87, langBase2: 85, langGroup2: 4 },
+      { seat: 17, id: "11550455", name: "賴映倫", math1: 66.85, lang1: 85.2, math2: 45, bio2: 86, mathBase2: 66, mathGroup2: 2, chi2: 74, eng2: 92, langBase2: 83, langGroup2: 6 },
+      { seat: 18, id: "11550011", name: "王浩彧", math1: 85.55, lang1: 75.2, math2: 82, bio2: 96, mathBase2: 89, mathGroup2: 9, chi2: 72, eng2: 80, langBase2: 76, langGroup2: 5 },
+      { seat: 19, id: "11550058", name: "吳郡軒", math1: 86.4, lang1: 70.6, math2: 65, bio2: 92, mathBase2: 79, mathGroup2: 2, chi2: 68, eng2: 65, langBase2: 67, langGroup2: 4 },
+      { seat: 20, id: "11550067", name: "李忠諺", math1: 76.3, lang1: 72.1, math2: 47, bio2: 58, mathBase2: 53, mathGroup2: 7, chi2: 57, eng2: 70, langBase2: 64, langGroup2: 5 },
+      { seat: 21, id: "11550076", name: "李柏諺", math1: 84.7, lang1: 80.85, math2: 97, bio2: 84, mathBase2: 91, mathGroup2: 8, chi2: 72, eng2: 86, langBase2: 79, langGroup2: 2 },
+      { seat: 22, id: "11550083", name: "李韋樂", math1: 71.0, lang1: 86.5, math2: 91, bio2: 94, mathBase2: 93, mathGroup2: 2, chi2: 78, eng2: 79, langBase2: 79, langGroup2: 1 },
+      { seat: 23, id: "11550094", name: "沈克樺", math1: 90.45, lang1: 69.3, math2: 61, bio2: 84, mathBase2: 73, mathGroup2: 9, chi2: 74, eng2: 58, langBase2: 66, langGroup2: 2 },
+      { seat: 24, id: "11550107", name: "周羿帆", math1: 95.05, lang1: 90.8, math2: 94, bio2: 90, mathBase2: 92, mathGroup2: 4, chi2: 79, eng2: 85, langBase2: 82, langGroup2: 8 },
+      { seat: 25, id: "11550142", name: "林家賢", math1: 72.5, lang1: 79.6, math2: 80, bio2: 90, mathBase2: 85, mathGroup2: 5, chi2: 75, eng2: 88, langBase2: 82, langGroup2: 9 },
+      { seat: 26, id: "11550144", name: "游善正", math1: 57.6, lang1: 71.85, math2: 41, bio2: 84, mathBase2: 63, mathGroup2: 1, chi2: 57, eng2: 67, langBase2: 62, langGroup2: 6 },
+      { seat: 27, id: "11550145", name: "林祐任", math1: 81.85, lang1: 77.0, math2: 80, bio2: 82, mathBase2: 81, mathGroup2: 2, chi2: 56, eng2: 84, langBase2: 70, langGroup2: 8 },
+      { seat: 28, id: "11550156", name: "林義翔", math1: 69.5, lang1: 77.25, math2: 57, bio2: 88, mathBase2: 73, mathGroup2: 8, chi2: 78, eng2: 79, langBase2: 79, langGroup2: 2 },
+      { seat: 29, id: "11550172", name: "邱瀚麒", math1: 67.2, lang1: 55.7, math2: 59, bio2: 76, mathBase2: 68, mathGroup2: 5, chi2: 53, eng2: 65, langBase2: 59, langGroup2: 8 },
+      { seat: 30, id: "11550225", name: "曹康倫", math1: 69.05, lang1: 72.3, math2: 58, bio2: 84, mathBase2: 71, mathGroup2: 9, chi2: 75, eng2: 57, langBase2: 66, langGroup2: 1 },
+      { seat: 31, id: "11550230", name: "梅政洋", math1: 72.6, lang1: 78.2, math2: 39, bio2: 84, mathBase2: 62, mathGroup2: 2, chi2: 64, eng2: 82, langBase2: 73, langGroup2: 8 },
+      { seat: 32, id: "11550259", name: "郭先宜", math1: 78.9, lang1: 69.1, math2: 62, bio2: 66, mathBase2: 64, mathGroup2: 1, chi2: 69, eng2: 70, langBase2: 70, langGroup2: 6 },
+      { seat: 33, id: "11550269", name: "陳克維", math1: 59.3, lang1: 73.2, math2: 65, bio2: 84, mathBase2: 75, mathGroup2: 6, chi2: 67, eng2: 93, langBase2: 80, langGroup2: 6 },
+      { seat: 34, id: "11550288", name: "陳宣甫", math1: 81.4, lang1: 62.55, math2: 72, bio2: 84, mathBase2: 78, mathGroup2: 3, chi2: 70, eng2: 72, langBase2: 71, langGroup2: 9 },
+      { seat: 35, id: "11550290", name: "陳宥翔", math1: 87.35, lang1: 81.2, math2: 88, bio2: 96, mathBase2: 92, mathGroup2: 5, chi2: 74, eng2: 87, langBase2: 81, langGroup2: 8 },
+      { seat: 36, id: "11550302", name: "陳祉全", math1: 94.95, lang1: 92.95, math2: 89, bio2: 98, mathBase2: 94, mathGroup2: 1, chi2: 82, eng2: 96, langBase2: 89, langGroup2: 3 },
+      { seat: 37, id: "11550314", name: "陳楷翰", math1: 71.2, lang1: 59.8, math2: 63, bio2: 56, mathBase2: 60, mathGroup2: 5, chi2: 54, eng2: 76, langBase2: 65, langGroup2: 7 },
+      { seat: 38, id: "11550319", name: "陳維捷", math1: 64.35, lang1: 64.35, math2: 52, bio2: 48, mathBase2: 50, mathGroup2: 9, chi2: 55, eng2: 80, langBase2: 68, langGroup2: 5 },
+      { seat: 39, id: "11550349", name: "黃奕天", math1: 83.85, lang1: 76.85, math2: 58, bio2: 90, mathBase2: 74, mathGroup2: 7, chi2: 68, eng2: 83, langBase2: 76, langGroup2: 7 },
+      { seat: 40, id: "11550370", name: "黃睿宇", math1: 66.5, lang1: 75.5, math2: 54, bio2: 78, mathBase2: 66, mathGroup2: 3, chi2: 60, eng2: 70, langBase2: 65, langGroup2: 2 },
+      { seat: 41, id: "11550378", name: "楊格翔", math1: 87.9, lang1: 88.55, math2: 74, bio2: 92, mathBase2: 83, mathGroup2: 4, chi2: 67, eng2: 92, langBase2: 80, langGroup2: 5 },
+      { seat: 42, id: "11550436", name: "蔡緒安", math1: 93.25, lang1: 90.95, math2: 86, bio2: 98, mathBase2: 92, mathGroup2: 3, chi2: 89, eng2: 92, langBase2: 91, langGroup2: 2 },
+      { seat: 43, id: "11550440", name: "鄭立楷", math1: 65.2, lang1: 76.75, math2: 56, bio2: 78, mathBase2: 67, mathGroup2: 4, chi2: 45, eng2: 82, langBase2: 64, langGroup2: 9 },
+      { seat: 44, id: "11550459", name: "賴嘉晟", math1: 85.3, lang1: 81.95, math2: 88, bio2: 90, mathBase2: 89, mathGroup2: 9, chi2: 74, eng2: 67, langBase2: 71, langGroup2: 9 },
+      { seat: 45, id: "11550485", name: "蘇品竹", math1: 64.15, lang1: 42.3, math2: 62, bio2: 58, mathBase2: 60, mathGroup2: 4, chi2: 53, eng2: 57, langBase2: 55, langGroup2: 9 }
     ];
-
-    // Math Grouping Mapping (Seat Numbers)
-    const mathGroupSeats = {
-      1: [14, 2, 27, 29, 17],
-      2: [24, 16, 10, 5, 40],
-      3: [36, 39, 34, 7, 43],
-      4: [42, 21, 32, 30, 38],
-      5: [11, 44, 4, 28, 45],
-      6: [15, 18, 20, 9, 6],
-      7: [13, 19, 1, 22, 33],
-      8: [23, 35, 8, 37, 3],
-      9: [12, 41, 31, 25, 26]
-    };
-
-    // Language Grouping Mapping (Seat Numbers)
-    const langGroupSeats = {
-      1: [14, 21, 25, 7, 6],
-      2: [36, 35, 9, 3, 19],
-      3: [42, 44, 31, 26, 23],
-      4: [24, 13, 10, 20, 32],
-      5: [41, 1, 30, 28, 38],
-      6: [8, 12, 27, 33, 34],
-      7: [22, 2, 4, 5, 37],
-      8: [17, 16, 39, 18, 29],
-      9: [11, 15, 43, 40, 45]
-    };
 
     let processedStudents = [];
     let currentStudent = null;
 
-    // Standard Deviation calculation
     function calcStats(arr) {
       const mean = arr.reduce((a, b) => a + b, 0) / arr.length;
       const variance = arr.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / (arr.length - 1);
@@ -446,58 +459,41 @@
       return { mean, std };
     }
 
-    // Initialize Processing
     function initDataProcessing() {
-      const mathStats = calcStats(rawStudentData.map(d => d.math));
-      const langStats = calcStats(rawStudentData.map(d => d.lang));
-      const avgArr = rawStudentData.map(d => (d.math + d.lang) / 2);
-      const avgStats = calcStats(avgArr);
+      const mathStats1 = calcStats(rawStudentData.map(d => d.math1));
+      const langStats1 = calcStats(rawStudentData.map(d => d.lang1));
+      const avgArr1 = rawStudentData.map(d => (d.math1 + d.lang1) / 2);
+      const avgStats1 = calcStats(avgArr1);
 
-      // Create lookup mapping for seat -> group
-      const mathSeatToGroup = {};
-      Object.keys(mathGroupSeats).forEach(g => {
-        mathGroupSeats[g].forEach(seat => mathSeatToGroup[seat] = parseInt(g));
-      });
-
-      const langSeatToGroup = {};
-      Object.keys(langGroupSeats).forEach(g => {
-        langGroupSeats[g].forEach(seat => langSeatToGroup[seat] = parseInt(g));
-      });
-
-      processedStudents = rawStudentData.map((s, idx) => {
-        const seat = idx + 1;
+      processedStudents = rawStudentData.map(s => {
         const pass = s.id.slice(-4);
-        const avg = (s.math + s.lang) / 2;
+        const avg1 = (s.math1 + s.lang1) / 2;
 
-        const zMath = (s.math - mathStats.mean) / mathStats.std;
-        const tMath = Math.round(50 + 10 * zMath);
+        const zMath1 = (s.math1 - mathStats1.mean) / mathStats1.std;
+        const tMath1 = Math.round(50 + 10 * zMath1);
 
-        const zLang = (s.lang - langStats.mean) / langStats.std;
-        const tLang = Math.round(50 + 10 * zLang);
+        const zLang1 = (s.lang1 - langStats1.mean) / langStats1.std;
+        const tLang1 = Math.round(50 + 10 * zLang1);
 
-        const zAvg = (avg - avgStats.mean) / avgStats.std;
-        const tAvg = Math.round(50 + 10 * zAvg);
+        const zAvg1 = (avg1 - avgStats1.mean) / avgStats1.std;
+        const tAvg1 = Math.round(50 + 10 * zAvg1);
 
         return {
           ...s,
-          seat,
           pass,
-          avg,
-          zMath: zMath.toFixed(2),
-          tMath,
-          zLang: zLang.toFixed(2),
-          tLang,
-          zAvg: zAvg.toFixed(2),
-          tAvg,
-          mathGroup: mathSeatToGroup[seat] || 0,
-          langGroup: langSeatToGroup[seat] || 0
+          avg1,
+          zMath1: zMath1.toFixed(2),
+          tMath1,
+          zLang1: zLang1.toFixed(2),
+          tLang1,
+          zAvg1: zAvg1.toFixed(2),
+          tAvg1
         };
       });
 
       document.getElementById('admin-total-count').innerText = processedStudents.length;
     }
 
-    // View Switching
     function switchTab(viewName) {
       document.getElementById('view-student-login').classList.add('hidden');
       document.getElementById('view-student-dashboard').classList.add('hidden');
@@ -514,7 +510,6 @@
       }
     }
 
-    // Handle Student Login
     function handleStudentLogin(e) {
       e.preventDefault();
       const id = document.getElementById('login-id').value.trim();
@@ -533,229 +528,18 @@
       }
     }
 
-    // Render Student Dashboard
     function renderStudentDashboard(stu) {
       document.getElementById('stu-avatar-name').innerText = stu.name.slice(-2);
       document.getElementById('stu-display-name').innerText = stu.name;
-      document.getElementById('stu-display-seat').innerText = `座號 ${stu.seat} 號`;
-      document.getElementById('stu-display-id').innerText = stu.id;
+      document.getElementById('stu-display-seat').innerText = `座號 ${stu.seat} 號`; document.getElementById('stu-display-id').innerText = stu.id;  // Second Exam Subject Scores & New Base Scores document.getElementById('stu-math2').innerText = stu.math2; document.getElementById('stu-bio2').innerText = stu.bio2; document.getElementById('stu-math-base2').innerText = stu.mathBase2; document.getElementById('stu-group2-math').innerText = `第 ${stu.mathGroup2} 組`;
 
-      // Scores
-      document.getElementById('stu-score-math').innerText = stu.math.toFixed(2);
-      document.getElementById('stu-z-math').innerText = (stu.zMath > 0 ? "+" : "") + stu.zMath;
-      document.getElementById('stu-t-math').innerText = stu.tMath;
-      document.getElementById('stu-group-math').innerText = `第 ${stu.mathGroup} 組`;
-
-      document.getElementById('stu-score-lang').innerText = stu.lang.toFixed(2);
-      document.getElementById('stu-z-lang').innerText = (stu.zLang > 0 ? "+" : "") + stu.zLang;
-      document.getElementById('stu-t-lang').innerText = stu.tLang;
-      document.getElementById('stu-group-lang').innerText = `第 ${stu.langGroup} 組`;
-
-      document.getElementById('stu-score-avg').innerText = stu.avg.toFixed(2);
-      document.getElementById('stu-z-avg').innerText = (stu.zAvg > 0 ? "+" : "") + stu.zAvg;
-      document.getElementById('stu-t-avg').innerText = stu.tAvg;
-
-      // Render Math Team Members
-      document.getElementById('stu-math-group-title').innerText = `第 ${stu.mathGroup} 組`;
-      const mathTeammates = processedStudents.filter(s => s.mathGroup === stu.mathGroup);
+      document.getElementById('stu-chi2').innerText = stu.chi2;
+      document.getElementById('stu-eng2').innerText = stu.eng2;
+      document.getElementById('stu-lang-base2').innerText = stu.langBase2;
+      document.getElementById('stu-group2-lang').innerText = `第 ${stu.langGroup2} 組`;  // First Exam Scores & Standard Scores document.getElementById('stu-score-math1').innerText = stu.math1.toFixed(2); document.getElementById('stu-z-math1').innerText = (stu.zMath1 > 0 ? "+" : "") + stu.zMath1; document.getElementById('stu-t-math1').innerText = stu.tMath1;  document.getElementById('stu-score-lang1').innerText = stu.lang1.toFixed(2); document.getElementById('stu-z-lang1').innerText = (stu.zLang1 > 0 ? "+" : "") + stu.zLang1; document.getElementById('stu-t-lang1').innerText = stu.tLang1;  document.getElementById('stu-score-avg1').innerText = stu.avg1.toFixed(2); document.getElementById('stu-z-avg1').innerText = (stu.zAvg1 > 0 ? "+" : "") + stu.zAvg1; document.getElementById('stu-t-avg1').innerText = stu.tAvg1;  // Render Latest Math Team Members (Strictly hiding teammates' scores) document.getElementById('stu-math-group-title').innerText = `第 ${stu.mathGroup2} 組`;
+      const mathTeammates = processedStudents.filter(s => s.mathGroup2 === stu.mathGroup2);
       document.getElementById('stu-math-team-list').innerHTML = mathTeammates.map(m => `
         <div class="p-2.5 rounded-lg border ${m.id === stu.id ? 'bg-blue-50 border-blue-200 font-bold' : 'bg-gray-50 border-gray-100'} flex justify-between items-center">
           <div>
             <span class="text-xs bg-gray-200 text-gray-700 px-1.5 py-0.5 rounded mr-1.5">${m.seat}號</span>
-            <span class="text-gray-800">${m.name}</span>
-            ${m.id === stu.id ? '<span class="text-xs text-blue-600 font-normal ml-1">(您自己)</span>' : ''}
-          </div>
-          <div class="text-xs text-gray-500 font-mono">
-  ${m.id === stu.id ? `T分數: ${m.tMath}` : ''}
-</div>
-        </div>
-      `).join('');
-
-      // Render Language Team Members
-      document.getElementById('stu-lang-group-title').innerText = `第 ${stu.langGroup} 組`;
-      const langTeammates = processedStudents.filter(s => s.langGroup === stu.langGroup);
-      document.getElementById('stu-lang-team-list').innerHTML = langTeammates.map(m => `
-        <div class="p-2.5 rounded-lg border ${m.id === stu.id ? 'bg-emerald-50 border-emerald-200 font-bold' : 'bg-gray-50 border-gray-100'} flex justify-between items-center">
-          <div>
-            <span class="text-xs bg-gray-200 text-gray-700 px-1.5 py-0.5 rounded mr-1.5">${m.seat}號</span>
-            <span class="text-gray-800">${m.name}</span>
-            ${m.id === stu.id ? '<span class="text-xs text-emerald-600 font-normal ml-1">(您自己)</span>' : ''}
-          </div>
-          <div class="text-xs text-gray-500 font-mono">
-  ${m.id === stu.id ? `T分數: ${m.tLang}` : ''}
-</div>
-        </div>
-      `).join('');
-    }
-
-    function logoutStudent() {
-      currentStudent = null;
-      document.getElementById('login-id').value = '';
-      document.getElementById('login-pass').value = '';
-      document.getElementById('nav-student-btn').classList.add('hidden');
-      switchTab('student-login');
-    }
-
-    // Admin Auth
-    function openAdminAuth() {
-      document.getElementById('modal-admin-auth').classList.remove('hidden');
-      document.getElementById('admin-pass-input').focus();
-    }
-
-    function closeAdminAuth() {
-      document.getElementById('modal-admin-auth').classList.add('hidden');
-      document.getElementById('admin-pass-error').classList.add('hidden');
-      document.getElementById('admin-pass-input').value = '';
-    }
-
-    function verifyAdminPass() {
-      const pass = document.getElementById('admin-pass-input').value;
-      // 可以在此修改管理員密碼，例如將 'admin123' 改為您的新密碼
-      if (pass === '890331') {
-        closeAdminAuth();
-        switchTab('admin');
-      } else {
-        document.getElementById('admin-pass-error').classList.remove('hidden');
-      }
-    }
-
-    function logoutAdmin() {
-      switchTab('student-login');
-    }
-
-    function switchAdminTab(tabName) {
-      document.getElementById('admin-tab-table').classList.add('hidden');
-      document.getElementById('admin-tab-groups').classList.add('hidden');
-
-      document.getElementById('admin-tab-btn-table').className = "pb-3 border-b-2 border-transparent font-bold text-gray-500 hover:text-indigo-600 text-sm flex items-center gap-2";
-      document.getElementById('admin-tab-btn-groups').className = "pb-3 border-b-2 border-transparent font-bold text-gray-500 hover:text-indigo-600 text-sm flex items-center gap-2";
-
-      if (tabName === 'table') {
-        document.getElementById('admin-tab-table').classList.remove('hidden');
-        document.getElementById('admin-tab-btn-table').className = "pb-3 border-b-2 border-indigo-600 font-bold text-indigo-600 text-sm flex items-center gap-2";
-      } else if (tabName === 'groups') {
-        document.getElementById('admin-tab-groups').classList.remove('hidden');
-        document.getElementById('admin-tab-btn-groups').className = "pb-3 border-b-2 border-indigo-600 font-bold text-indigo-600 text-sm flex items-center gap-2";
-        renderAdminGroups();
-      }
-    }
-
-    // Render Admin Table
-    function renderAdminTable() {
-      const search = document.getElementById('admin-search-input').value.toLowerCase();
-      const tbody = document.getElementById('admin-table-body');
-      tbody.innerHTML = '';
-
-      const filtered = processedStudents.filter(s => 
-        s.name.includes(search) || s.id.includes(search) || String(s.seat).includes(search)
-      );
-
-      filtered.forEach(s => {
-        const tr = document.createElement('tr');
-        tr.className = "hover:bg-indigo-50/30 transition";
-
-        tr.innerHTML = `
-          <td class="p-3 font-mono font-bold text-indigo-900">${s.seat}</td>
-          <td class="p-3 font-mono text-gray-600">${s.id}</td>
-          <td class="p-3 font-medium text-gray-900">${s.name}</td>
-          <td class="p-3"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-blue-100 text-blue-800">數理第 ${s.mathGroup} 組</span></td>
-          <td class="p-3"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-100 text-emerald-800">語文第 ${s.langGroup} 組</span></td>
-          <td class="p-3 font-mono">${s.math.toFixed(1)} <span class="text-xs text-purple-600">(T:${s.tMath})</span></td>
-          <td class="p-3 font-mono">${s.lang.toFixed(1)} <span class="text-xs text-purple-600">(T:${s.tLang})</span></td>
-          <td class="p-3 font-mono font-bold text-purple-700">${s.tAvg}</td>
-          <td class="p-3 text-center">
-            <button onclick="previewStudent('${s.id}')" class="text-indigo-600 hover:text-indigo-900 text-xs font-medium bg-indigo-50 px-2.5 py-1 rounded">
-              <i class="fa-solid fa-eye mr-1"></i>預覽學生頁
-            </button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    // Render Admin Grouping Views
-    function renderAdminGroups() {
-      const mathGrid = document.getElementById('admin-math-groups-grid');
-      const langGrid = document.getElementById('admin-lang-groups-grid');
-      mathGrid.innerHTML = '';
-      langGrid.innerHTML = '';
-
-      // Math 9 Groups
-      for (let g = 1; g <= 9; g++) {
-        const members = processedStudents.filter(s => s.mathGroup === g);
-        const card = document.createElement('div');
-        card.className = "bg-white p-4 rounded-xl border border-blue-100 shadow-sm";
-        card.innerHTML = `
-          <h4 class="font-bold text-blue-900 mb-2 border-b pb-1 border-blue-100 flex justify-between">
-            <span>第 ${g} 組</span>
-            <span class="text-xs font-normal text-blue-600">${members.length} 人</span>
-          </h4>
-          <div class="space-y-1.5 text-xs">
-            ${members.map(m => `
-              <div class="flex justify-between items-center bg-blue-50/50 p-1.5 rounded">
-                <span><strong>${m.seat}號</strong> ${m.name}</span>
-                <span class="font-mono text-purple-700">T:${m.tMath}</span>
-              </div>
-            `).join('')}
-          </div>
-        `;
-        mathGrid.appendChild(card);
-      }
-
-      // Language 9 Groups
-      for (let g = 1; g <= 9; g++) {
-        const members = processedStudents.filter(s => s.langGroup === g);
-        const card = document.createElement('div');
-        card.className = "bg-white p-4 rounded-xl border border-emerald-100 shadow-sm";
-        card.innerHTML = `
-          <h4 class="font-bold text-emerald-900 mb-2 border-b pb-1 border-emerald-100 flex justify-between">
-            <span>第 ${g} 組</span>
-            <span class="text-xs font-normal text-emerald-600">${members.length} 人</span>
-          </h4>
-          <div class="space-y-1.5 text-xs">
-            ${members.map(m => `
-              <div class="flex justify-between items-center bg-emerald-50/50 p-1.5 rounded">
-                <span><strong>${m.seat}號</strong> ${m.name}</span>
-                <span class="font-mono text-purple-700">T:${m.tLang}</span>
-              </div>
-            `).join('')}
-          </div>
-        `;
-        langGrid.appendChild(card);
-      }
-    }
-
-    function previewStudent(stuId) {
-      const stu = processedStudents.find(s => s.id === stuId);
-      if (stu) {
-        currentStudent = stu;
-        renderStudentDashboard(stu);
-        switchTab('student-dashboard');
-        document.getElementById('nav-student-btn').classList.remove('hidden');
-      }
-    }
-
-    // Export CSV
-    function exportCSV() {
-      let csv = "\uFEFF座號,學號,姓名,數理組別,語文組別,數理原始分,數理Z分,數理T分,語文原始分,語文Z分,語文T分,綜合平均,綜合Z分,綜合T分(基準分)\n";
-      processedStudents.forEach(s => {
-        csv += `${s.seat},${s.id},${s.name},第${s.mathGroup}組,第${s.langGroup}組,${s.math},${s.zMath},${s.tMath},${s.lang},${s.zLang},${s.tLang},${s.avg.toFixed(2)},${s.zAvg},${s.tAvg}\n`;
-      });
-
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const link = document.createElement("a");
-      const url = URL.createObjectURL(blob);
-      link.setAttribute("href", url);
-      link.setAttribute("download", `STAD_雙分組與標準分名冊.csv`);
-      link.style.visibility = 'hidden';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
-
-    window.onload = function() {
-      initDataProcessing();
-    };
-  </script>
-</body>
-</html>
+            <span class="text-gray-800">${m.name
